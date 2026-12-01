@@ -30,6 +30,7 @@ PBX=$APP/App.xcodeproj/project.pbxproj
 sed -i '' 's/TARGETED_DEVICE_FAMILY = "1,2";/TARGETED_DEVICE_FAMILY = 1;/g' "$PBX"
 sed -i '' "s/CURRENT_PROJECT_VERSION = [0-9]*;/CURRENT_PROJECT_VERSION = ${PROJECT_BUILD_NUMBER:-1};/g" "$PBX"
 sed -i '' 's/MARKETING_VERSION = [0-9.]*;/MARKETING_VERSION = 1.0.1;/g' "$PBX"
+$PB -c "Set :CFBundleShortVersionString 1.0.1" "$PLIST" 2>/dev/null || $PB -c "Add :CFBundleShortVersionString string 1.0.1" "$PLIST"
 
 # Uygulama simgesi
 ICON_DIR=$APP/App/Assets.xcassets/AppIcon.appiconset
