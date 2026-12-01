@@ -25,6 +25,8 @@ workflows:
           PB=/usr/libexec/PlistBuddy
           $PB -c "Set :CFBundleDisplayName MakarnaGo" "$PLIST" 2>/dev/null || $PB -c "Add :CFBundleDisplayName string MakarnaGo" "$PLIST"
           $PB -c "Set :ITSAppUsesNonExemptEncryption false" "$PLIST" 2>/dev/null || $PB -c "Add :ITSAppUsesNonExemptEncryption bool false" "$PLIST"
+          $PB -c "Set :UIStatusBarHidden true" "$PLIST" 2>/dev/null || $PB -c "Add :UIStatusBarHidden bool true" "$PLIST"
+          $PB -c "Set :UIViewControllerBasedStatusBarAppearance false" "$PLIST" 2>/dev/null || $PB -c "Add :UIViewControllerBasedStatusBarAppearance bool false" "$PLIST"
           $PB -c "Delete :UISupportedInterfaceOrientations" "$PLIST" 2>/dev/null || true
           $PB -c "Add :UISupportedInterfaceOrientations array" "$PLIST"
           $PB -c "Add :UISupportedInterfaceOrientations:0 string UIInterfaceOrientationPortrait" "$PLIST"

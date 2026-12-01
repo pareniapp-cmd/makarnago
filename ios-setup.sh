@@ -9,6 +9,8 @@ setkey() { $PB -c "Set :$1 $2" "$PLIST" 2>/dev/null || $PB -c "Add :$1 $3 $2" "$
 
 setkey CFBundleDisplayName "MakarnaGo" string
 setkey ITSAppUsesNonExemptEncryption false bool
+setkey UIStatusBarHidden true bool
+setkey UIViewControllerBasedStatusBarAppearance false bool
 
 # Yalnızca dikey yön
 $PB -c "Delete :UISupportedInterfaceOrientations" "$PLIST" 2>/dev/null || true

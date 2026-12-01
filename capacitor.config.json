@@ -3,7 +3,7 @@
   "appName": "Makarna Kaçış",
   "webDir": "www",
   "ios": {
-    "contentInset": "always",
+    "contentInset": "never",
     "preferredContentMode": "mobile"
   },
   "backgroundColor": "#123a45"
