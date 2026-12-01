@@ -34,7 +34,7 @@ workflows:
           $PB -c "Delete :CFBundleLocalizations" "$PLIST" 2>/dev/null || true
           $PB -c "Add :CFBundleLocalizations array" "$PLIST"
           i=0
-          for l in en tr es pt-BR pt-PT ru; do
+          for l in en tr es pt-BR pt-PT ru de fr it ja ko; do
             $PB -c "Add :CFBundleLocalizations:$i string $l" "$PLIST"
             i=$((i+1))
           done
@@ -62,8 +62,8 @@ workflows:
           require 'xcodeproj'
           require 'fileutils'
           begin
-            names = { 'en' => 'MakarnaGo', 'tr' => 'MakarnaGo', 'es' => 'MakarnaGo', 'pt-BR' => 'MakarnaGo', 'pt-PT' => 'MakarnaGo', 'ru' => 'MakarnaGo' }
-            att = { 'en' => 'This identifier will be used to deliver personalized ads to you.', 'tr' => 'Bu kimlik, sana daha uygun reklamlar göstermek için kullanılır.', 'es' => 'Este identificador se usará para mostrarte anuncios personalizados.', 'pt-BR' => 'Este identificador será usado para exibir anúncios personalizados para você.', 'pt-PT' => 'Este identificador será usado para apresentar anúncios personalizados.', 'ru' => 'Этот идентификатор будет использоваться для показа персонализированной рекламы.' }
+            names = { 'en' => 'MakarnaGo', 'tr' => 'MakarnaGo', 'es' => 'MakarnaGo', 'pt-BR' => 'MakarnaGo', 'pt-PT' => 'MakarnaGo', 'ru' => 'MakarnaGo', 'de' => 'MakarnaGo', 'fr' => 'MakarnaGo', 'it' => 'MakarnaGo', 'ja' => 'MakarnaGo', 'ko' => 'MakarnaGo' }
+            att = { 'en' => 'This identifier will be used to deliver personalized ads to you.', 'tr' => 'Bu kimlik, sana daha uygun reklamlar göstermek için kullanılır.', 'es' => 'Este identificador se usará para mostrarte anuncios personalizados.', 'pt-BR' => 'Este identificador será usado para exibir anúncios personalizados para você.', 'pt-PT' => 'Este identificador será usado para apresentar anúncios personalizados.', 'ru' => 'Этот идентификатор будет использоваться для показа персонализированной рекламы.', 'de' => 'Diese Kennung wird verwendet, um dir personalisierte Werbung zu zeigen.', 'fr' => 'Cet identifiant sera utilisé pour t’afficher des publicités personnalisées.', 'it' => 'Questo identificativo verrà usato per mostrarti annunci personalizzati.', 'ja' => 'この識別子は、あなたに合わせた広告を表示するために使用されます。', 'ko' => '이 식별자는 맞춤형 광고를 보여 주기 위해 사용됩니다.' }
             proj = Xcodeproj::Project.open('ios/App/App.xcodeproj')
             target = proj.targets.find { |t| t.name == 'App' }
             group = proj.main_group['App'] || proj.main_group.new_group('App', 'App')

@@ -22,7 +22,7 @@ $PB -c "Delete :UISupportedInterfaceOrientations~ipad" "$PLIST" 2>/dev/null || t
 $PB -c "Delete :CFBundleLocalizations" "$PLIST" 2>/dev/null || true
 $PB -c "Add :CFBundleLocalizations array" "$PLIST"
 i=0
-for l in en tr es pt-BR ru; do
+for l in en tr es pt-BR pt-PT ru de fr it ja ko; do
   $PB -c "Add :CFBundleLocalizations:$i string $l" "$PLIST"
   i=$((i+1))
 done
