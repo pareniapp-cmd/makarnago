@@ -7,7 +7,7 @@ PB=/usr/libexec/PlistBuddy
 
 setkey() { $PB -c "Set :$1 $2" "$PLIST" 2>/dev/null || $PB -c "Add :$1 $3 $2" "$PLIST"; }
 
-setkey CFBundleDisplayName "Pasta Escape" string
+setkey CFBundleDisplayName "MakarnaGo" string
 setkey ITSAppUsesNonExemptEncryption false bool
 
 # Yalnızca dikey yön
